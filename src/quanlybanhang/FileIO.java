@@ -57,7 +57,7 @@ public class FileIO {
                     id = khachHang.getMaKH();
                 }
             }
-            MatHang.setId(id + 1);
+            KhachHang.setId(id + 1);
         }
         catch (Exception e){
             System.err.println(e.getMessage());

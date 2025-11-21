@@ -54,7 +54,7 @@ public class KhachHang implements Serializable {
     }
 
     public Object[] toObject() {
-        return new Object[]{maKH, hoTen, sdt, diaChi};
+        return new Object[]{maKH, hoTen, diaChi, sdt};
     }
 
     @Override

@@ -313,8 +313,7 @@ public class MainGUI extends JFrame {
             throw new IllegalArgumentException("Số điện thoại phải có 10-11 chữ số!");
         }
 
-        KhachHang kh = new KhachHang(hoTen, diaChi, sdt);
-        return kh;
+        return new KhachHang(hoTen, diaChi, sdt);
     }
 
     // ==================== TAB BÁN HÀNG ====================
@@ -494,7 +493,7 @@ public class MainGUI extends JFrame {
         model.setRowCount(0);
         for (QLBanHang ql : list) {
             Object[] row = ql.toObject();
-            row[5] = currencyFormat.format((Double) row[5]); // Format thành tiền
+            row[5] = currencyFormat.format(row[5]);
             model.addRow(row);
         }
     }
@@ -676,10 +675,16 @@ public class MainGUI extends JFrame {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null,
-                    "Không thể áp dụng Look and Feel:\n" + e.getMessage(),
-                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
         }
 
+        SwingUtilities.invokeLater(() -> {
+            try {
+                new MainGUI(); //
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Lỗi khởi chạy: " + e.getMessage());
+            }
+        });
     }
 }
